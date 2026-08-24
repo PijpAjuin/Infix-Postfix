@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infix ↔ Postfix Oefenen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Infix ↔ Postfix Trainer</h1>
+      <p>Oefen het omzetten van infix-notatie naar postfix-notatie en omgekeerd.</p>
+    </header>
+
+    <section class="controls card">
+      <div class="control-group">
+        <label for="difficulty">Moeilijkheid</label>
+        <select id="difficulty">
+          <option value="simple">Simpel</option>
+          <option value="medium" selected>Gemiddeld</option>
+          <option value="hard">Moeilijk</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Oefenrichting</label>
+        <button id="directionBtn" class="secondary">
+          Infix → Postfix
+        </button>
+      </div>
+
+      <button id="newBtn" class="primary">Nieuwe oefening</button>
+    </section>
+
+    <section class="card exercise">
+      <div class="mode-label" id="modeLabel">Gegeven: INFIX</div>
+
+      <div class="expression" id="expression">...</div>
+
+      <div class="answer-area">
+        <label id="answerLabel" for="answer">Geef de postfix-notatie:</label>
+        <input
+          id="answer"
+          type="text"
+          autocomplete="off"
+          placeholder="Bijv. 2 3 × 5 +"
+        >
+        <div class="buttons">
+          <button id="checkBtn" class="primary">Controleer</button>
+          <button id="showBtn" class="secondary">Toon antwoord</button>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback hidden"></div>
+      <div id="solution" class="solution hidden"></div>
+    </section>
+
+    <section class="stats card">
+      <div>
+        <span>Score</span>
+        <strong id="score">0 / 0</strong>
+      </div>
+      <div>
+        <span>Percentage</span>
+        <strong id="percentage">0%</strong>
+      </div>
+      <div>
+        <span>Moeilijkheid</span>
+        <strong id="difficultyDisplay">Gemiddeld</strong>
+      </div>
+    </section>
+
+    <section class="help card">
+      <h2>Handige regels</h2>
+      <ul>
+        <li><strong>Infix:</strong> <code>2 + 3 × 5</code></li>
+        <li><strong>Postfix:</strong> <code>2 3 5 × +</code></li>
+        <li>Bij postfix komen operatoren <strong>na</strong> de getallen.</li>
+        <li>Bij postfix mag je spaties gebruiken, maar het hoeft niet: <code>17 5 19 × /</code> en <code>17519×/</code> zijn beide geldig.</li>
+        <li>Je mag <code>×</code> of <code>*</code> gebruiken en <code>÷</code> of <code>/</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
